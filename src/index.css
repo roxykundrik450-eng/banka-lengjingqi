@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-paper: #faf8f4;
+    --bg-desktop: #f1ece2;
+    --card-white: #ffffff;
+    --ink-primary: #18181b;
+    --ink-secondary: #52525b;
+    --accent-red: #dc2626;
+    --accent-amber: #d97706;
+    --accent-green: #059669;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* 等宽数字对齐，确保折扣/金额/次数一眼对齐 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 纯 CSS 微锯齿撕纸边缘（收银小票感） */
+.receipt-torn-top {
+  height: 9px;
+  width: 100%;
+  background-image: conic-gradient(
+    from 135deg at 50% 0%,
+    #ffffff 90deg,
+    transparent 0
+  );
+  background-size: 16px 9px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 -1px 0 rgba(24, 24, 27, 0.06));
+}
+
+.receipt-torn-bottom {
+  height: 9px;
+  width: 100%;
+  background-image: conic-gradient(
+    from 315deg at 50% 100%,
+    #ffffff 90deg,
+    transparent 0
+  );
+  background-size: 16px 9px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(24, 24, 27, 0.05));
+}
+
+/* 印章盖章动效 */
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(-2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2.5deg);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes receipt-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-receipt-in {
+  animation: receipt-slide-in 0.32s ease-out forwards;
+}
+
+@keyframes laser-scan {
+  0% {
+    top: 0%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 96%;
+    opacity: 0.25;
+  }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 0.8s ease-in-out forwards;
+}
+
+/* 定制高反差范围滑块（满足 >=44px 触控热区） */
+input[type="range"].calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].calm-slider:focus {
+  outline: none;
+}
+
+input[type="range"].calm-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  background: #e4e4e7;
+  border-radius: 9999px;
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #18181b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  margin-top: -8px;
+}
+
+input[type="range"].calm-slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  background: #e4e4e7;
+  border-radius: 9999px;
+}
+
+input[type="range"].calm-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #18181b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
