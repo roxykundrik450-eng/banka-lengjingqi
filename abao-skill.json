@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "skillId": "banka-lengjingqi-abao",
+  "name": "办卡冷静器 · 充卡防宰 & 小字照妖镜",
+  "track": "AI 消费新体验",
+  "description": "线下扫码充卡前 5 秒，快速算清真实等效折扣、回本周期、余额尾数锁定与格式条款风险，生成收银台体检单与婉拒话术。",
+  "invocation": {
+    "type": "url_query",
+    "entry": "./index.html",
+    "parameters": {
+      "title": {
+        "type": "string",
+        "description": "方案显示标题（选填）"
+      },
+      "scene": {
+        "type": "string",
+        "enum": ["hair", "gym", "nail", "food", "car", "other", "理发", "健身", "美甲", "餐饮", "洗车", "其他"],
+        "description": "消费场景（兼容中英文）"
+      },
+      "type": {
+        "type": "string",
+        "enum": ["stored_value", "time_pass"],
+        "default": "stored_value",
+        "description": "卡型：充额储值卡或年卡/时段卡"
+      },
+      "single": {
+        "type": "number",
+        "required": true,
+        "description": "单次原价（元）"
+      },
+      "recharge": {
+        "type": "number",
+        "required": true,
+        "description": "本次充值或购卡实付金额（元）"
+      },
+      "bonus": {
+        "type": "number",
+        "default": 0,
+        "description": "赠送金额（元）"
+      },
+      "freq": {
+        "type": "number",
+        "default": 1,
+        "description": "预计几个月去 1 次（每周 1 次传 0.25）"
+      },
+      "validity": {
+        "type": "number",
+        "description": "有效期（月）"
+      },
+      "member": {
+        "type": "number",
+        "description": "会员折后单次扣费（元）"
+      },
+      "claimed": {
+        "type": "number",
+        "description": "商家口头宣称折扣（如 6 表示 6 折）"
+      },
+      "terms": {
+        "type": "string",
+        "description": "小字协议或口头承诺文本"
+      }
+    }
+  },
+  "outputSummaryFields": [
+    "verdict (red|yellow|green)",
+    "verdictBadge",
+    "math.effectiveDiscount",
+    "math.breakEvenVisits",
+    "math.breakEvenMonths",
+    "math.remainderAmount",
+    "math.topUpNeeded",
+    "clauses",
+    "questions",
+    "refusals",
+    "pushbacks"
+  ],
+  "compliance": "仅供消费测算与条款常识辅助参考，不构成法律或金融建议。"
+}
